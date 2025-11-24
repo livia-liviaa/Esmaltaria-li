@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Esmateria</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <header>
+        <h1>𝙀𝙨𝙢𝙖𝙡𝙩e𝙧𝙞𝙖 𝙙𝙖 𝙇𝙄</h1>
+        <div class="carrinho">
+            🛒 𝘾𝙖𝙧𝙧𝙞𝙣𝙝𝙤: <span id="contador">0</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="produtos">
+            
+            <div class="produto">
+                <img src="azul.jpg"" alt="Esmalte Azul Royal">
+                <h2>Azul Royal</h2>
+                <p>Cor vibrante e duradoura.</p>
+                <span>R$ 6,50</span>
+                <button onclick="adicionarAoCarrinho('Azul Royal', 6.50)">Adicionar</button>
+            </div>
+            
+            <div class="produto">
+                <img src="rosa.jpg" alt="Esmalte Léo Mandou Flores">
+                <h2>Léo Mandou Flores</h2>
+                <p>Elegante e moderno.</p>
+                <span>R$ 6,50</span>
+                <button onclick="adicionarAoCarrinho('Léo Mandou Flores', 6.50)">Adicionar</button>
+            </div>
+
+            <div class="produto">
+                <img src="belezarara.jpg" alt="Esmalte Beleza Rara">
+                <h2>Beleza Rara</h2>
+                <p>Clássico para qualquer ocasião.</p>
+                <span>R$ 6,99</span>
+                <button onclick="adicionarAoCarrinho('Beleza Rara', 6.99)">Adicionar</button>
+            </div>
+
+            <div class="produto">
+                <img src="destinos.jpg" alt="Esmalte Destinos">
+                <h2>Destinos</h2>
+                <p>Cheio de estilo e ousadia.</p>
+                <span>R$ 5,50</span>
+                <button onclick="adicionarAoCarrinho('Destinos', 5.50)">Adicionar</button>
+            </div>
+
+            <div class="produto">
+                <img src="preto.jpg" alt="Esmalte Preto">
+                <h2>Preto</h2>
+                <p>Intenso e brilhoso</p>
+                <span>R$ 5,50</span>
+                <button onclick="adicionarAoCarrinho('Preto', 5.50)">Adicionar</button>
+            </div>
+            
+            <div class="produto">
+                <img src="dizeres.jpg" alt="Esmalte Dizeres">
+                <h2>Dizeres</h2>
+                <p>Refrescante e moderno.</p>
+                <span>R$ 5,50</span>
+                <button onclick="adicionarAoCarrinho('Dizeres', 5.50)">Adicionar</button>
+            </div>
+            
+            <div class="produto">
+                <img src="kit.jpg" alt="Kit para Unhas">
+                <h2>Kit para Unhas</h2>
+                <p>Para cuidar de suas unhas</p>
+                <span>R$ 15,00</span>
+                <button onclick="adicionarAoCarrinho('Kit para Unhas', 15.00)">Adicionar</button>
+            </div>
+
+            <div class="produto">
+                <img src="lixa.jpg" alt="Lixa de unha">
+                <h2>Lixa</h2>
+                <p>Para acabamento perfeito.</p>
+                <span>R$ 3,00</span>
+                <button onclick="adicionarAoCarrinho('Lixa', 3.00)">Adicionar</button>
+            </div>
+
+        </section>
+
+        <section class="carrinho-detalhes">
+            <h2>🛍️ Itens no Carrinho</h2>
+            <ul id="lista-carrinho"></ul>
+            <p>Total: R$ <span id="total">0,00</span></p>
+            <button id="finalizar">Finalizar Compra</button>
+            <button id="installBtn" style="display: none;">📲 Instalar App</button>
+        </section>
+        
+    </main>
+
+    <script src="sw.js"></script>
+    <script src="auth.js"></script>
+<script>
+  let deferredPrompt;
+  const installBtn = document.getElementById("installBtn");
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = "block"; // mostrar botão
+  });
+
+  installBtn.addEventListener("click", async () => {
+    installBtn.style.display = "none"; // esconder botão depois do clique
+
+    if (!deferredPrompt) return;
+
+    deferredPrompt.prompt();
+
+    const { outcome } = await deferredPrompt.userChoice;
+
+    if (outcome === "accepted") {
+      console.log("Usuário instalou o app");
+    } else {
+      console.log("Usuário recusou a instalação");
+    }
+
+    deferredPrompt = null;
+  });
+
+  // Opcional: esconder botão se o app já estiver instalado
+  window.addEventListener('appinstalled', () => {
+    console.log('App instalado');
+    installBtn.style.display = 'none';
+  });
+</script>
+
+</body>
+
+</html>
